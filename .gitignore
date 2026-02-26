@@ -1,0 +1,56 @@
+# -----------------------
+# Python
+# -----------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Logs
+*.log
+
+# Unit test / coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# -----------------------
+# Docker
+# -----------------------
+docker-data/
+*.env
+.env
+
+# -----------------------
+# Temporary / uploads
+# -----------------------
+tmp/
+temp/
+uploads/
+
+# Sample logs if sensitive
+# Uncomment if needed:
+# sample-logs.txt

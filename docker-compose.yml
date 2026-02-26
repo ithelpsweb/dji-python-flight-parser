@@ -1,0 +1,35 @@
+# DJI Flight Log Parser API - Docker Compose
+version: '3.8'
+
+services:
+  dji-parser-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dji-log-parser-api
+    ports:
+      - "5125:5000"
+    environment:
+      - DJI_PARSER_HOST=0.0.0.0
+      - DJI_PARSER_PORT=5000
+      - DJI_PARSER_MAX_FILE_SIZE=52428800
+      - DJI_API_KEY=23d712503c311e4839dcdfbc96b76e8
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '3.0'
+          memory: 6G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+    mem_limit: 6g
+    memswap_limit: 12g
+    cpus: 3.0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
